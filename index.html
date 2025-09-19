@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .settings {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        padding: 20px;
+        position: fixed;
+        height: 100vh;
+        border-right: 1px solid rgb(228, 228, 228);
+      }
+
+      fieldset {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        position: fixed;
+        height: 100vh;
+      }
+      .avatar {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        margin-left: 1365px;
+        /* margin-top: -43px; */
+      }
+      .container {
+        display: grid;
+        grid-template-columns: repeat(20, 1fr);
+        grid-template-rows: repeat(18, 1fr);
+        width: 1350px;
+        height: 1500px;
+        margin-left: 90px;
+        margin-top: 20px;
+        gap: 20px;
+      }
+      .box1 {
+        background-color: antiquewhite;
+        grid-column: 1/5;
+        grid-row: 1/8;
+        border-radius: 20px;
+        position: relative;
+        overflow: hidden;
+      }
+      .box2 {
+        background-color: rgb(222, 250, 215);
+        grid-column: 5/10;
+        grid-row: 1/4;
+        border-radius: 20px;
+      }
+      .box3 {
+        background-color: rgb(191, 193, 253);
+        grid-column: 10/13;
+        grid-row: 1/4;
+        border-radius: 20px;
+      }
+      .box4 {
+        background-color: rgb(194, 248, 161);
+        grid-column: 13/17;
+        grid-row: 1/6;
+        border-radius: 20px;
+      }
+      .box5 {
+        background-color: rgb(229, 248, 161);
+        grid-column: 17/21;
+        grid-row: 1/4;
+        border-radius: 20px;
+      }
+      .box6 {
+        background-color: rgb(248, 161, 237);
+        grid-column: 5/10;
+        grid-row: 4/6;
+        border-radius: 20px;
+      }
+      .box7 {
+        background-color: rgb(248, 161, 161);
+        grid-column: 10/13;
+        grid-row: 4/8;
+        border-radius: 20px;
+      }
+      .box8 {
+        background-color: rgb(161, 215, 248);
+        grid-column: 10/13;
+        grid-row: 4/8;
+        border-radius: 20px;
+      }
+      .box9 {
+        background-color: rgb(248, 161, 161);
+        grid-column: 17/21;
+        grid-row: 4/6;
+        border-radius: 20px;
+      }
+      .box10 {
+        background-color: rgb(162, 248, 161);
+        grid-column: 13/17;
+        grid-row: 6/8;
+        border-radius: 20px;
+      }
+      .box11 {
+        background-color: rgb(242, 248, 161);
+        grid-column: 5/10;
+        grid-row: 6/10;
+        border-radius: 20px;
+      }
+      .box12 {
+        background-color: rgb(248, 216, 161);
+        grid-column: 1/5;
+        grid-row: 8/10;
+        border-radius: 20px;
+      }
+      .box13 {
+        background-color: rgb(161, 207, 248);
+        grid-column: 10/17;
+        grid-row: 8/10;
+        border-radius: 20px;
+      }
+      .box14 {
+        background-color: rgb(161, 207, 248);
+        grid-column: 1/8;
+        grid-row: 10/14;
+        border-radius: 20px;
+      }
+      .box15 {
+        background-color: rgb(187, 161, 248);
+        grid-column: 8/11;
+        grid-row: 10/14;
+        border-radius: 20px;
+      }
+      .box16 {
+        background-color: rgb(248, 161, 222);
+        grid-column: 11/17;
+        grid-row: 10/14;
+        border-radius: 20px;
+      }
+      .box17 {
+        background-color: rgb(161, 248, 209);
+        grid-column: 17/21;
+        grid-row: 6/10;
+        border-radius: 20px;
+      }
+      .box18 {
+        background-color: rgb(161, 248, 209);
+        grid-column: 17/21;
+        grid-row: 10/12;
+        border-radius: 20px;
+      }
+      .box19 {
+        background-color: rgb(245, 248, 161);
+        grid-column: 17/21;
+        grid-row: 12/18;
+        border-radius: 20px;
+      }
+      .box20 {
+        background-color: rgb(245, 248, 161);
+        grid-column: 1/10;
+        grid-row: 14/18;
+        border-radius: 20px;
+      }
+      .box21 {
+        background-color: rgb(248, 203, 161);
+        grid-column: 10/13;
+        grid-row: 14/18;
+        border-radius: 20px;
+      }
+      .box22 {
+        background-color: rgb(180, 248, 161);
+        grid-column: 13/17;
+        grid-row: 14/18;
+        border-radius: 20px;
+      }
+      /* osy */
+      .hover1 {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        padding-top: 10px;
+        opacity: 0;
+      }
+      .hover3 {
+        position: absolute;
+        /* top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%; */
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        padding-top: 10px;
+        opacity: 0;
+      }
+      .hover5 {
+        position: absolute;
+        /* top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%; */
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        padding-top: 10px;
+        opacity: 0;
+      }
+      .box1:hover .hover1 {
+        opacity: 1;
+      }
+      .box2:hover .hover2 {
+        opacity: 1;
+      }
+      .box3:hover .hover3 {
+        opacity: 1;
+      }
+      .box4:hover .hover4 {
+        opacity: 1;
+      }
+      .box5:hover .hover4 {
+        opacity: 1;
+      }
+      .hover button {
+        background-color: brown;
+        width: 120px;
+        height: 35px;
+        border: none;
+        color: white;
+        font-size: 15px;
+        border-radius: 20px;
+      }
+      .hover2 button {
+        background-color: brown;
+        width: 120px;
+        height: 35px;
+        border: none;
+        color: white;
+        font-size: 15px;
+        border-radius: 20px;
+      }
+      .hover3 button {
+        background-color: brown;
+        width: 120px;
+        height: 35px;
+        border: none;
+        color: white;
+        font-size: 15px;
+        border-radius: 20px;
+      }
+      .hover4 button {
+        background-color: brown;
+        width: 120px;
+        height: 35px;
+        border: none;
+        color: white;
+        font-size: 15px;
+        border-radius: 20px;
+      }
+      .hover5 button {
+        background-color: brown;
+        width: 120px;
+        height: 35px;
+        border: none;
+        color: white;
+        font-size: 15px;
+        border-radius: 20px;
+      }
+
+      .box2:hover button {
+        background-color: brown;
+        width: 120px;
+        height: 35px;
+        border: none;
+        color: white;
+        font-size: 15px;
+        border-radius: 20px;
+      }
+      .box3:hover button {
+        background-color: brown;
+        width: 120px;
+        height: 35px;
+        border: none;
+        color: white;
+        font-size: 15px;
+        border-radius: 20px;
+      }
+      .box4:hover button {
+        background-color: brown;
+        width: 120px;
+        height: 35px;
+        border: none;
+        color: white;
+        font-size: 15px;
+        border-radius: 20px;
+      }
+      .box5:hover button {
+        background-color: brown;
+        width: 120px;
+        height: 35px;
+        border: none;
+        color: white;
+        font-size: 15px;
+        border-radius: 20px;
+      }
+      .hover2 {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        padding-top: 10px;
+        opacity: 0;
+      }
+      .hover4 {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        padding-top: 10px;
+        opacity: 0;
+      }
+      .hover5 {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        padding-top: 10px;
+        opacity: 0;
+      }
+      .hover2:hover button {
+        opacity: 1;
+      }
+      .hover4:hover button {
+        opacity: 1;
+      }
+      .hover5:hover button {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="settings">
+      <img style="width: 30px; height: 30px" src="./pinterest.phg.png" alt="" />
+      <img style="width: 30px; height: 30px" src="./house.phg.png" alt="" />
+      <img style="width: 30px; height: 30px" src="./plus.png" alt="" />
+      <img style="width: 30px; height: 30px" src="./bell.png" alt="" />
+      <img style="width: 30px; height: 30px" src="./mess.png" alt="" />
+      <img
+        style="width: 30px; height: 30px; margin-top: 410px"
+        src="./settings.png"
+        alt=""
+      />
+    </div>
+    <div class="search">
+      <fieldset
+        style="
+          width: 85%;
+          margin-left: 90px;
+          background-color: rgb(243, 242, 242);
+          border: none;
+          border-radius: 13px;
+          height: 30px;
+          padding: 10px;
+        "
+      >
+        <img style="width: 30px; height: 30px" src="./search.png" alt="" />
+        <input
+          style="
+            background-color: rgb(243, 242, 242);
+            border: none;
+            font-size: 18px;
+          "
+          type="text"
+          id="card"
+          placeholder="Поиск"
+        />
+      </fieldset>
+    </div>
+    <div class="avatar">
+      <img
+        style="width: 40px; height: 40px; border-radius: 50%"
+        src="./Unknown-16.jpg"
+        alt=""
+      />
+      <img style="width: 30px; height: 30px" src="./down.png" alt="" />
+    </div>
+    <div class="container">
+      <div class="box1">
+        <div class="hover1">
+          <button
+            style="
+              background-color: brown;
+              width: 120px;
+              height: 35px;
+              border: none;
+              color: white;
+              font-size: 15px;
+              border-radius: 20px;
+              margin-left: 120px;
+              margin-top: 10px;
+            "
+          >
+            Сохранить
+          </button>
+        </div>
+        <img
+          class="image"
+          style="
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+          "
+          src="./Unknown-15.jpg"
+          alt=""
+        />
+      </div>
+      <div class="box2">
+        <div class="hover2">
+          <button
+            style="
+              background-color: brown;
+              width: 120px;
+              height: 35px;
+              border: none;
+              color: white;
+              font-size: 15px;
+              border-radius: 20px;
+              margin-left: 180px;
+              margin-top: 10px;
+            "
+          >
+            Сохранить
+          </button>
+        </div>
+        <img
+          style="
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+          "
+          src="./Unknown-17.jpg"
+          alt=""
+        />
+      </div>
+      <div class="box3">
+        <div class="hover3">
+          <button
+            style="
+              background-color: brown;
+              width: 120px;
+              height: 35px;
+              border: none;
+              color: white;
+              font-size: 15px;
+              border-radius: 20px;
+              margin-left: 60px;
+              margin-top: 10px;
+            "
+          >
+            Сохранить
+          </button>
+        </div>
+        <img
+          style="
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+          "
+          src="./Unknown-19.jpg"
+          alt=""
+        />
+      </div>
+      <div class="box4">
+        <div class="hover4">
+          <button
+            style="
+              background-color: brown;
+              width: 120px;
+              height: 35px;
+              border: none;
+              color: white;
+              font-size: 15px;
+              border-radius: 20px;
+              margin-left: 120px;
+              margin-top: 10px;
+            "
+          >
+            Сохранить
+          </button>
+        </div>
+        <img
+          style="
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+          "
+          src="./Unknown-21.jpg"
+          alt=""
+        />
+      </div>
+      <div class="box5">
+        <div class="hover5">
+          <button
+            style="
+              background-color: brown;
+              width: 120px;
+              height: 35px;
+              border: none;
+              color: white;
+              font-size: 15px;
+              border-radius: 20px;
+              margin-left: 80px;
+              margin-top: 10px;
+            "
+          >
+            Сохранить
+          </button>
+        </div>
+        <img
+          style="
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+          "
+          src="./Unknown-10.jpg"
+          alt=""
+        />
+      </div>
+      <div class="box6">
+        <img
+          style="
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+          "
+          src="./Unknown-13.jpg"
+          alt=""
+        />
+      </div>
+      <div class="box7">
+        <img
+          style="
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+          "
+          src="./Unknown-20.jpg"
+          alt=""
+        />
+      </div>
+      <div class="box8">
+        <img
+          style="
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+          "
+          src="./Unknown-20.jpg"
+          alt=""
+        />
+      </div>
+      <div class="box9">
+        <img
+          style="
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+          "
+          src="./Unknown-23.jpg"
+          alt=""
+        />
+      </div>
+      <div class="box10">
+        <img
+          style="
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+          "
+          src="./Unknown-16.jpg"
+          alt=""
+        />
+      </div>
+      <div class="box11">
+        <img
+          style="
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+          "
+          src="./Unknown-18.jpg"
+          alt=""
+        />
+      </div>
+      <div class="box12">
+        <img
+          style="
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+          "
+          src="./Unknown-19.jpg"
+          alt=""
+        />
+      </div>
+      <div class="box13">
+        <img
+          style="
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+          "
+          src="./Unknown-22.jpg"
+          alt=""
+        />
+      </div>
+      <div class="box14">
+        <img
+          style="
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+          "
+          src="./Unknown-24.jpg"
+          alt=""
+        />
+      </div>
+      <div class="box15">
+        <img
+          style="
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+          "
+          src="./Unknown-5.jpg"
+          alt=""
+        />
+      </div>
+      <div class="box16">
+        <img
+          style="
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+          "
+          src="./walpepeŕ.jpg"
+          alt=""
+        />
+      </div>
+      <div class="box17">
+        <img
+          style="
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+          "
+          src="./new year – old me_.jpg"
+          alt=""
+        />
+      </div>
+      <div class="box18">
+        <img
+          style="
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+          "
+          src="./Unknown-9.jpg"
+          alt=""
+        />
+      </div>
+      <div class="box19">
+        <img
+          style="
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+          "
+          src="./Unknown-12.jpg"
+          alt=""
+        />
+      </div>
+      <div class="box20">
+        <img
+          style="
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+          "
+          src="./Unknown-20.jpg"
+          alt=""
+        />
+      </div>
+      <div class="box21">
+        <img
+          style="
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+          "
+          src="./Unknown-14.jpg"
+          alt=""
+        />
+      </div>
+      <div class="box22">
+        <img
+          style="
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+          "
+          src="./Unknown-15.jpg"
+          alt=""
+        />
+      </div>
+    </div>
+  </body>
+</html>
